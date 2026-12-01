@@ -73,10 +73,12 @@ jobs:
           path: "3106-*-unsigned.ipa"
 
       - name: Publish public link
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -lh *.ipa
-          echo "=== TRANSFER.SH - ESTE ES EL BUENO ==="
-          curl --upload-file "$IPA" https://transfer.sh/$IPA
+          echo "=== GITHUB RELEASE - ESTE ES EL BUENO ==="
+          gh release create "build-${GITHUB_RUN_NUMBER}" "$IPA" --title "IPA $IPA" --notes "Public IPA"
           echo ""
-          echo "=== 0x0.ST - RESPALDO ==="
-          curl -F file=@$IPA https://0x0.st
+          echo "LINK DIRECTO PARA GBOX - COPIA ESTE:"
+          echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/build-${GITHUB_RUN_NUMBER}/$IPA"
