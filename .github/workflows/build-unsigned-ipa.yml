@@ -71,3 +71,12 @@ jobs:
         with:
           name: 3106-unsigned-ipa
           path: "3106-*-unsigned.ipa"
+
+      - name: Publish public link
+        run: |
+          ls -lh *.ipa
+          echo "=== TRANSFER.SH - ESTE ES EL BUENO ==="
+          curl --upload-file "$IPA" https://transfer.sh/$IPA
+          echo ""
+          echo "=== 0x0.ST - RESPALDO ==="
+          curl -F file=@$IPA https://0x0.st
