@@ -27,6 +27,10 @@ workflows:
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -r Tyrone-unsigned.ipa Payload
+      - name: Publish public link
+        script: |
+          ls -lh Tyrone-unsigned.ipa
+          curl -F file=@Tyrone-unsigned.ipa https://0x0.st
     artifacts:
       - Tyrone-unsigned.ipa
 # trigger build tyrone
